@@ -347,7 +347,8 @@ class VisibilityInterval {
   }
 
   start() {
-    if (this.isRunning || !visibilityManager.isVisible) return;
+    if (this.isRunning) return;
+    if (!visibilityManager.isVisible) return;
     this.isRunning = true;
     this.intervalId = setInterval(this.callback, this.interval);
   }
